@@ -17,7 +17,7 @@ Put 'trinity_ctat_fusion' in 'Add new tool panel selection'
 
 This should install the 'trinityctatfusion' in your local galaxy instance. You can see it in your galaxy instance with all the tools inside of this package.
 
-![Figure 3_Search_toolshed4](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Home_screen.jpg)
+![Figure 3_HomeScreen](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Home_screen.png)
 
 
 
