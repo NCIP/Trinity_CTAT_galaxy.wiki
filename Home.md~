@@ -10,7 +10,7 @@ Go to your local galaxy instance (or https://toolshed.g2.bx.psu.edu/) and log in
 
 Install the tool by clicking 'Install to Galaxy'
 
-![Figure 2_Search_toolshed2](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Search_tool2.jpeg)
+![Figure 2_Search_toolshed2](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Search_tool2.jpg)
 
 Put 'trinity_ctat_fusion' in 'Add new tool panel selection'
 
