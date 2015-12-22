@@ -25,3 +25,14 @@ This should install the 'trinityctatfusion' in your local galaxy instance. You c
 To analyze the data, first you have to upload the data. This can be done by going under the Get data option> add the data using Upload file. 
 
 ![Figure 4_UploadData](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Upload.png)
+
+##### Star fusion:
+Select the left and right paired datasets to run the star fusion, as shown below.
+
+![Figure 5_starfusion](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Star_fusion1.png)
+
+Once finished, it should generate four outputs: 'chimeric.out.junction', 'fusion candidates', 'Aligned bam', and 'log' files.
+
+
+
+ 
