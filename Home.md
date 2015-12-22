@@ -19,5 +19,9 @@ This should install the 'trinityctatfusion' in your local galaxy instance. You c
 
 ![Figure 3_HomeScreen](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Home_screen.png)
 
+#### Trinity CTAT Fusion analysis:
 
+##### Upload the data:
+To analyze the data, first you have to upload the data. This can be done by going under the Get data option> add the data using Upload file. 
 
+![Figure 4_UploadData](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Upload.png)
