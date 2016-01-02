@@ -26,6 +26,7 @@ To analyze the data, first you have to upload the data. This can be done by goin
 
 ![Figure 4_UploadData](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Upload.png)
 
+### Step 1:
 ##### Star fusion:
 Select the left and right paired datasets to run the star fusion, as shown below.
 
