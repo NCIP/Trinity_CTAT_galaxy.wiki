@@ -33,6 +33,27 @@ Select the left and right paired datasets to run the star fusion, as shown below
 
 Once finished, it should generate four outputs: 'chimeric.out.junction', 'fusion candidates', 'Aligned bam', and 'log' files.
 
+##### Discasm:
+Discasm and GMAP is used to leverage the de novo transcriptome assembly for fusion detection. First, we will run Discasm, here, select 'star fusion: Aligned bam' file for the 'Aligned bam' option. Use 'Star-fusion: chimeric.out.junction' file for the 'Chimeric.out.junction' option. Use left and right paired datasets in the options further, as shown below:
 
+![Figure 6_Discasm](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/Discasm.png)
 
- 
+Upon successful run, it should generate 'Oasis_transcripts' file.
+
+##### GMAP:
+To run GMAP, we need 'Oasis_transcripts' file from the Discasm and left and right paired datasets. It should generate 'GMAP-fusion_candidates',
+
+![Figure 7_GMAP](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/GMAP.png)
+
+##### Fusion Inspector:
+In this step, all above predicted fusions are subject to in silico validation. The fusion inspector re-evaluates the evidence for fusions predicted by any of the above methods, re-scores the predictions, and uses Trinity to de novo reconstruct likely fusion transcript sequences.
+
+![Figure 8_Fusion inspector](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/FusionIns.png)
+
+Upon successful, you should see several outputs, for example: 'fidx', 'cytoband', 'finspector_fasta', 'finspector_bed', 'FusionJuncSpan', 'junction_bed', 'junction_bam', 'spanning_bam', 'spanning_bed', 'trinity_bed', and 'fusion_json'. 
+
+##### Fusion Annotator:
+For this step, we need the star fusion candidate file (output from the Star fusion). The output should contain annotation file.
+
+![Figure 9_Fusion Annotator](https://raw.githubusercontent.com/wiki/NCIP/Trinity_CTAT_galaxy/images/FusionAnn.png)
+
