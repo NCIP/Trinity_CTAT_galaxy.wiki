@@ -1,0 +1,68 @@
+# Docker Development of Trinity CTAT Galaxy
+If you wish to work further on the CTAT galaxy docker, read this page for some helpful pointers on getting started.
+
+## First things first
+Docker must always be run as root.
+
+Docker images are a collection of files, with a file called Dockerfile to orchestrate it all. Other files might include things that need to be copied into the running container, or are helper scripts for building or running the container.
+
+The Dockerfile can contain references to other Docker repositories. The CTAT galaxy Dockerfile starts out with a reference to bgruening/docker-galaxy-stable, which is the standard Galaxy docker image. CTAT then makes tweaks to differentiate itself from the stock galaxy.
+
+The rest of the Dockerfile acts somewhat like a shell script or a Makefile; it outlines a recipe of actions to take that will together create a working container. Here is a quick overview of the commands inside the Dockerfile:
+
+```bash
+# The FROM command acts like an import statement to reference another docker.
+FROM dockerhubUser/dockerhubID:tags
+
+# Set an environment variable inside the container with ENV.
+# Any env that starts with GALAXY_CONFIG will actually change the behavior of galaxy similarly to changing
+# galaxy.ini or galaxy.yaml. The part after the _ must match the name of the tag in those files.
+ENV GALAXY_CONFIG_CLEANUP_JOB "never"
+# WORKDIR acts like a cd to change the working directory
+WORKDIR /galaxy-central
+# Run is a sort of catch-all; anything you can do on the host machine, pretty much, you can RUN
+RUN scriptname
+
+# ADD and COPY will both copy files from the host to the container. Generally, copy is preferred, I read somewhere.
+ADD file_on_host $GALAXY_ROOT/destination_inside_container
+COPY file_on_host $GALAXY_ROOT/destination_inside_container
+```
+
+
+## Galaxy guts
+
+The primary script that gets invoked in the Galaxy Docker container is 'startup'. This starts the worker processes of the Galaxy server, uWSGI. It coordinates with the nginx web server and the postgres database to provide a fully-functional production-ready Galaxy server. It handles job scheduling by starting up a SLURM daemon on the node as well.
+
+Startup is located in // by default.
+
+The root user is the main user if you run /bin/bash as an argument to docker run. The galaxy user, UID 1450, is the service account that starts galaxy proper.
+
+## Persisting data
+
+## Issues and their resolutions
+
+1. Apt-get fails; it takes forever or doesn't find something you know exists
+
+I've run into this in a fresh VM. Usually an apt-get update will fix it.
+
+2. Docker build complains about X11 when you are trying docker login, from Jetstream.
+The docker image on Jetstream has some issues. I solved this by removing some packages.
+``` bash
+  sudo apt-get purge docker-credential-pass
+  sudo apt-get purge docker-compose
+  sudo apt-get remove golang-docker-credential-helpers
+```
+
+3. Docker build eats up way too much space.
+I've found that on many systems, it doesn't matter how much disk you start with - Docker will consume it all. Remove excess docker build files by running:
+```bash
+sudo docker system prune -af
+```
+
+Be careful, this will wipe out some of the prerequisite repositories from disk, and possibly take a lot longer to build your docker images just after.
+
+While building, you can try to minimize the bloat by running:
+```bash
+sudo docker build --no-cache -t my-docker-name .
+```
+my-docker-name can be whatever you would like to name your image.

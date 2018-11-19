@@ -28,7 +28,7 @@ The code for the CTAT Galaxy Docker can be found in this [Docker repository.](ht
 
 ## Getting started
 
-1. [Running the Docker from a fresh VM](run.md)
-2. [Building the Docker instance from source](build.md)
-3. [Development](dev.md)
-4. [Troubleshooting](trouble.md)
+1. [Running the Docker from a fresh VM](docker/run.md)
+2. [Building the Docker instance from source](docker/build.md)
+3. [Development](docker/dev.md)
+4. [Troubleshooting](docker/trouble.md)
