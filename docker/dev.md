@@ -39,6 +39,77 @@ The root user is the main user if you run /bin/bash as an argument to docker run
 
 ## Persisting data
 
+
+## File system - advanced
+
+** Caveat emptor **
+Buyer beware. If you are using Jetstream and accessing a VM through the GUI (Atmosphere), if you format that volume as a logical drive for Docker, you will render your VM unbootable and the volume unrecoverable. Atmoshpere assumes all volumes are ext4 and will crash if these assumptions are violated.
+
+If you are not using a mounted volume or Jetstream, you may wish at some point to slough the shackles of Overlay with its 10gb disk limit. You can use logical volumes to create larger disks inside Docker. It's a huge pain but it can be done:
+
+```bash
+
+systemctl stop docker
+## Ok, I used emacs, i'm not this cool...
+cat > /etc/docker/daemon.json <<<EOF
+
+{
+    "storage-driver": "devicemapper",
+    "storage-opts": [
+    "dm.thinpooldev=/dev/mapper/docker-thinpool",
+    "dm.use_deferred_removal=true",
+    "dm.use_deferred_deletion=true"
+    ]
+}
+
+EOF
+systemctl start docker
+docker info
+# Complains about lvm loopback
+
+#Umount the file system volumes from Jetstream
+umount /vol_b
+umount /vol_c
+
+pvcreate /dev/sdb
+#WARNING: ext4 signature detected on /dev/sdb at offset 1080. Wipe it? [y/n]: y
+#  Wiping ext4 signature on /dev/sdb.
+#  Physical volume "/dev/sdb" successfully created.
+pvcreate /dev/sdc
+
+
+vgcreate docker /dev/sdb
+#  Volume group "docker" successfully created
+
+
+lvcreate --wipesignatures y -n thinpool docker -l 93%VG
+lvcreate --wipesignatures y -n thinpoolmeta docker -l 3%VG
+
+lvconvert -y --zero n -c 512K --thinpool docker/thinpool --poolmetadata docker/thinpoolmeta
+
+cat > /etc/lvm/profile/docker-thinpool.profile <<<EOF
+activation {
+  thin_pool_autoextend_threshold=80
+  thin_pool_autoextend_percent=20
+}
+EOF
+
+lvchange --metadataprofile docker-thinpool docker/thinpool
+
+lvs -o+seg_monitor
+
+mkdir /var/lib/docker.bk
+mv /var/lib/docker/* /var/lib/docker.bk
+
+systemctl start docker
+docker info
+...
+Storage Driver: devicemapper
+ Pool Name: docker-thinpool
+...
+```
+
+
 ## Issues and their resolutions
 
 1. Apt-get fails; it takes forever or doesn't find something you know exists
@@ -66,3 +137,4 @@ While building, you can try to minimize the bloat by running:
 sudo docker build --no-cache -t my-docker-name .
 ```
 my-docker-name can be whatever you would like to name your image.
+
