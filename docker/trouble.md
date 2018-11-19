@@ -1,5 +1,13 @@
 # Troubleshooting, tips and tricks
 
+## Errors while running Galaxy
+Slurm fails...
+This is apparently normal for Galaxy 18.05 and 18.09.
+
+## I have empty drop-down menus when trying to run Mutation, Metagenomics, or Fusion tools.
+It could be an issue with your Resource Libraries. Make sure you have run all of the data manager tools from admin or from the setup-data script.
+If it's input files that aren't showing up, double check the datatype of the file. This can be found in the pencil icon on the top right of the entry in your history. Some tools are not forgiving about whether a fastq file is fastqillumina or fastqsanger, so check and make sure. It's a good idea to generate a tour of the tool to see an example of the tool working, and what kind of files it takes.
+
 
 ## File system issues
 
