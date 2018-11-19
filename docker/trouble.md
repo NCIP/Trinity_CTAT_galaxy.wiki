@@ -9,9 +9,9 @@ It could be an issue with your Resource Libraries. Make sure you have run all of
 If it's input files that aren't showing up, double check the datatype of the file. This can be found in the pencil icon on the top right of the entry in your history. Some tools are not forgiving about whether a fastq file is fastqillumina or fastqsanger, so check and make sure. It's a good idea to generate a tour of the tool to see an example of the tool working, and what kind of files it takes.
 
 ## Errors with Docker Daemon on Host
-# If docker messes up, it might be because there already was a docker running.
+If docker messes up, it might be because there already was a docker running.
 ```bash
-Job for docker.service failed because the control process exited with error code. See "systemctl status docker.service" and "journalctl -xe" for details.
+#Job for docker.service failed because the control process exited with error code. See "systemctl status docker.service" and "journalctl -xe" for details.
 #Check the system journal for clues...
 journalctl -xe
 #Try removing a stale pid
@@ -30,7 +30,7 @@ systemctl restart docker
 ```
 ## File system issues
 
-Docker uses something called Overlay in order to separate disk space inside the docker image from that available to the whole host. See the [development page]{docker/dev} for more information about swapping out the normal docker disk for a larger native size, or if docker is consuming all of your disk space during the build process.
+Docker uses something called Overlay in order to separate disk space inside the docker image from that available to the whole host. See the [development page]{dev} for more information about swapping out the normal docker disk for a larger native size, or if docker is consuming all of your disk space during the build process. DO NOT just delete files out of /var/lib/docker, it's a huge pain to fix. You usually have to run the commands from the dev page anyway.
 
 If you are using the export command with docker run, and you are still running out of space, check out the folder /export/resources and delete any unnecessary tar.gz files. These were probably used to build your libraries, but once all is built and well, you won't need those files anymore.
 
