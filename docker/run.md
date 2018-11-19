@@ -1,19 +1,18 @@
----
-title: Running CTAT Docker
----
-----
-
 # Running CTAT Docker
 
 ## First steps - set up your Host environment.
 
-We'll talk about two different environments during this tutorial - host and docker environment. When you run a container of any kind, you are placed into a whole new logical computer, with it's own operating system and notions about file systems. To make matters even more complicated, cloud computing is usually deployed as virtual machines, which themselves are abstracted computers running on some large mastermind hardware and software system. This allows a cloud company to dole out computing power as needed by 'spinning up' a VM with some dedicated slice of the computing power available to the physical machine underneath. When you run Docker, it doesn't necessarily get a dedicated amount of hardware, but it does its best to isolate itself from the VM's operating system and environment in order to give you consistent behavior no matter where the Docker container is running.
+We'll talk about two different environments during this tutorial - the Host and the Docker environment. 
+If you are familiar with Docker and already have it running, skip ahead.
+
+### VMs and Containers
+When you run a container of any kind, you are placed into a whole new logical computer, with its own operating system and notions about file systems. To make matters even more complicated, cloud computing is usually deployed as virtual machines, which themselves are abstracted computers running on some large mastermind hardware and software system. This allows a cloud company to dole out computing power as needed by 'spinning up' a VM with some dedicated slice of the computing power available to the physical machine underneath. When you run Docker, it doesn't necessarily get a dedicated amount of hardware, but it does its best to isolate itself from the VMs operating system and environment in order to give you consistent behavior no matter where the Docker container is running.
 
 All that said - you will need to prepare your host to run Docker, and then once inside your docker environment, you will need to make final preparations before Galaxy is fully operational.
 
-## Host setup of Docker and Git
+### Host setup of Docker and Git
 
-Ideally, you would start your tinkering with a fresh VM. I tested these instructions using Ubuntu VMs on both Jetstream and Google Cloud. If you are using CentOS/Red Hat, you can use rpm or yum instead of apt-get, but you may need to tweak the package names a little.
+Ideally, you would start your tinkering with a fresh VM. I tested these instructions using Ubuntu 18 VMs on both Jetstream and Google Cloud. If you are using CentOS/Red Hat, you can use rpm or yum instead of apt-get, but you may need to tweak the package names a little.
 
 See [Docker docs](https://docs.docker.com/install/linux/docker-ce/ubuntu/) for more details.
 
@@ -44,6 +43,16 @@ sudo docker run hello-world
 
 If all goes well, you should see something like "Hello World" followed by some text from docker.
 
+## Getting Trinity CTAT Galaxy Docker
+There are two options for getting ahold of the CTAT Galaxy code - building from source, or pulling from DockerHub.
+1.DockerHub
+When using Dockerhub, all you really need to know is the name of the repository.
+```bash
+sudo docker run -i -t -p 80:80 -v /export:/export/resources cganote/testing_ctat_docker:test
+```
+If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you intend to use it a lot and want to deploy more quickly with a local copy.
+
+2. Source
 ``` bash
 #Pull this github repo
 git clone https://github.com/NCIP/docker-ctat-galaxy.git
