@@ -10,4 +10,4 @@ Listed below is the tutorials for installing Trinity CTAT tools through Galaxy t
      4. [Fusion-Inspector](https://github.com/FusionInspector/FusionInspector/wiki/Galaxy-toolshed-installation-of-the-tool)
 3. [Trinity CTAT Lncrna](https://github.com/NCIP/ctat-lncrna/wiki/Galaxy-toolshed-installation-of-the-tool)
 4. [Trinity CTAT Metagenomics](https://github.com/NCIP/ctat-metagenomics/wiki/Galaxy-toolshed-installation-of-the-tool)
-5. [Trinity CTAT Galaxy-in-a-Docker](docker/Intro)
+5. [Trinity CTAT Galaxy-in-a-Docker](Intro)
