@@ -8,7 +8,26 @@ This is apparently normal for Galaxy 18.05 and 18.09.
 It could be an issue with your Resource Libraries. Make sure you have run all of the data manager tools from admin or from the setup-data script.
 If it's input files that aren't showing up, double check the datatype of the file. This can be found in the pencil icon on the top right of the entry in your history. Some tools are not forgiving about whether a fastq file is fastqillumina or fastqsanger, so check and make sure. It's a good idea to generate a tour of the tool to see an example of the tool working, and what kind of files it takes.
 
-
+## Errors with Docker Daemon on Host
+# If docker messes up, it might be because there already was a docker running.
+```bash
+Job for docker.service failed because the control process exited with error code. See "systemctl status docker.service" and "journalctl -xe" for details.
+#Check the system journal for clues...
+journalctl -xe
+#Try removing a stale pid
+rm /var/run/docker.pid
+#Check status
+systemctl status docker.service
+# If needed, wipe out all docker processes
+ps axf | grep docker | grep -v grep | awk '{print "kill -9 " $1}' | sudo sh
+```
+Can't kill the docker container:
+```bash
+docker stop fa29fb2feefa
+Error response from daemon: cannot stop container: fa29fb2feefa: Cannot kill container fa29fb2feefac2f6dd1c24f2f5ba875b58da305366ed8fd6fda8870c2a3bf277: connection error: desc = "transport: dial unix /var/run/docker/containerd/docker-containerd.sock: connect: connection refused": unknown
+#restart docker daemon if needed
+systemctl restart docker
+```
 ## File system issues
 
 Docker uses something called Overlay in order to separate disk space inside the docker image from that available to the whole host. See the [development page]{docker/dev} for more information about swapping out the normal docker disk for a larger native size, or if docker is consuming all of your disk space during the build process.
