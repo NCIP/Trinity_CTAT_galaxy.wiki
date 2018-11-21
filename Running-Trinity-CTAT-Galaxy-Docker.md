@@ -48,7 +48,7 @@ There are two options for getting ahold of the CTAT Galaxy code - building from 
 
 ### DockerHub
 
-When using Dockerhub, all you really need to know is the name of the repository and the location of the resources on the Host (change /path/to/resource/libs/on/Host in the line below to your own path). For more information about resource libs, see below.
+When using Dockerhub, all you really need to know is the name of the repository and the location of the resources on the Host (see the section below on[Setting up resources](#setting-up-resources) for details).
 ```bash
 sudo docker run -i -t -p 80:80 -v /path/to/resource/libs/on/Host:/export/resources cganote/testing_ctat_docker:test
 ```
@@ -81,6 +81,9 @@ From the Host, you will want to create a folder to place all of your resource fi
 You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes. For instructions on building from source, see [the Fusion-Filter page](https://github.com/FusionFilter/FusionFilter/wiki#installing-fusionfilter).
 
 Note that you will still need to build the GMAP indices even if you downloaded the plug-n-play version. You may run the prep_genome_lib.pl script on the Host, if you wish, to do the final GMAP indexing. Alternatively, you can wrap up the final steps from inside the container, through the Galaxy interface using the Data Manager tools (see below).
+<aside class="warning">
+Make sure your versions of software are compatible. GMAP-Fusion requires GMAP >=2017.11.15; if you build with an older GMAP on the Host, the GMAP-Fusion inside the container may fail.
+</aside>
 
 Once you have downloaded the files successfully and built them (or will build them later inside Docker), you will need to make sure that the those resources will be accessible (and writable) from inside the Docker container. This can be accomplished in a few ways:
 
