@@ -48,13 +48,13 @@ There are two options for getting ahold of the CTAT Galaxy code - building from 
 
 ### DockerHub
 
-When using Dockerhub, all you really need to know is the name of the repository and the location of the resources on the Host (see the section below on[Setting up resources](#setting-up-resources) for details).
+When using Dockerhub, all you really need to know is the name of the repository and the location of the resources on the Host (see the section below on [Setting up resources](#setting-up-resources) for details).
 ```bash
 sudo docker run -i -t -p 80:80 -v /path/to/resource/libs/on/Host:/export/resources cganote/testing_ctat_docker:test
 ```
 If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you want to make sure you have the latest version when you are deploying it; docker run will only fetch a copy if you don't already have one cached locally, by default.
 
-### Source
+### From Source
 
 ``` bash
 #Clone this github repo
@@ -91,9 +91,19 @@ export RESOURCE_LIB=/path/to/resource/libs
 sudo bash preflight.sh
 ```
 
-Once your Resource Library directory has been prepared and has sufficient permission, you may proceed to populate it with resource data. To start, you must download and provide your own copy of the Cosmic files.
+Once your Resource Library directory has been prepared and has sufficient permission, you may proceed to populate it with resource data. You should choose whether you want to build the human reference version Hg19 or Grch38. These are two incompatible genome assemblies that have their own annotations, coordinates, etc. Grch38 is a more recent build and is recommended unless your circumstances require otherwise.
+
+To start, you must download and provide your own copy of the Cosmic files.
 
 ### Cosmic files
+Cosmic is a database of cancer variants and is used in the Mutation pipeline. If you wish to support this feature, you will need to acquire the data from Cosmic - either the [the Cosmic downloads for GRCH38 page](https://cancer.sanger.ac.uk/cosmic/download?genome=38) or the [the Cosmic downloads for Hg19 page](https://cancer.sanger.ac.uk/cosmic/download?genome=37). The licensing of these files requires you to provide login information before you may use them. You need two files:
+  * COSMIC Mutation Data (CosmicMutantExport.tsv.gz)
+  * VCF Files, coding only (CosmicCodingMuts.vcf.gz)
+
+For more information on installing Mutation tools, see the [Trinity CTAT wiki page](https://github.com/NCIP/ctat-mutations/wiki/CTAT-mutations-installation).
+
+Once you have downloaded your Cosmic files, copy them onto your Host. We recommend creating a folder named "cosmic" inside your Resource Library.
+
 Recommended location: 
 ```
 $RESOURCE_LIB/cosmic/
@@ -107,15 +117,13 @@ The rest of the downloads are VERY LARGE - about ~30GB for the full plug-n-play 
 
 ### Manual Downloads
 
-You can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/). You should choose whether you want to build the human reference version Hg19 or Grch38. These are two incompatible genome assemblies that have their own annotations, coordinates, etc. Grch38 is a more recent build and is recommended unless your circumstances require otherwise.
+You can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/). Make sure that the human reference that you download matches the version you chose for Cosmic.
 
 You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes. For instructions on building from source, see [the Fusion-Filter page](https://github.com/FusionFilter/FusionFilter/wiki#installing-fusionfilter).
 
 Note that you will still need to build the GMAP indices even if you downloaded the plug-n-play version. You may run the prep_genome_lib.pl script on the Host, if you wish, to do the final GMAP indexing. Alternatively, you can wrap up the final steps from inside the container, through the Galaxy interface using the Data Manager tools (see below).
 
-```
 :warning: Make sure your versions of software are compatible. GMAP-Fusion requires GMAP >=2017.11.15; if you build with an older GMAP on the Host, the GMAP-Fusion inside the container may fail.
-```
 
 Once you have downloaded the files successfully and built them (or will build them later inside Docker), you will need to make sure that the those resources will be accessible (and writable) from inside the Docker container. This can be accomplished in a few ways:
 
