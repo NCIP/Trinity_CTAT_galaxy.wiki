@@ -47,15 +47,17 @@ If all goes well, you should see something like "Hello World" followed by some t
 There are two options for getting ahold of the CTAT Galaxy code - building from source, or pulling from DockerHub.
 
 1. DockerHub
+
 When using Dockerhub, all you really need to know is the name of the repository.
 ```bash
 sudo docker run -i -t -p 80:80 -v /export:/export/resources cganote/testing_ctat_docker:test
 ```
-If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you intend to use it a lot and want to deploy more quickly with a local copy.
+If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you want to make sure you have the latest version when you are deploying it; docker run will only fetch a copy if you don't already have one cached locally, by default.
 
 2. Source
+
 ``` bash
-#Pull this github repo
+#Clone this github repo
 git clone https://github.com/NCIP/docker-ctat-galaxy.git
 cd docker-ctat-galaxy
 ```
