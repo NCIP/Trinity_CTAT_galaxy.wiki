@@ -48,9 +48,9 @@ There are two options for getting ahold of the CTAT Galaxy code - building from 
 
 ### DockerHub
 
-When using Dockerhub, all you really need to know is the name of the repository.
+When using Dockerhub, all you really need to know is the name of the repository and the location of the resources on the Host (change /path/to/resource/libs/on/Host in the line below to your own path). For more information about resource libs, see below.
 ```bash
-sudo docker run -i -t -p 80:80 -v /export:/export/resources cganote/testing_ctat_docker:test
+sudo docker run -i -t -p 80:80 -v /path/to/resource/libs/on/Host:/export/resources cganote/testing_ctat_docker:test
 ```
 If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you want to make sure you have the latest version when you are deploying it; docker run will only fetch a copy if you don't already have one cached locally, by default.
 
@@ -76,6 +76,32 @@ There are two, even three, ways to set up the resources library for running Trin
 
 ### Manual Downloads
 
-From the Host, you can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the {Broad's FTP page here}[https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/].
-You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes.
+From the Host, you will want to create a folder to place all of your resource files in, so that you can easily export them into the Docker container when you run it. You can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
 
+You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes. For instructions on building from source, see [the Fusion-Filter page](https://github.com/FusionFilter/FusionFilter/wiki#installing-fusionfilter).
+
+Note that you will still need to build the GMAP indices even if you downloaded the plug-n-play version. You may run the prep_genome_lib.pl script on the Host, if you wish, to do the final GMAP indexing. Alternatively, you can wrap up the final steps from inside the container, through the Galaxy interface using the Data Manager tools (see below).
+
+Once you have downloaded the files successfully and built them (or will build them later inside Docker), you will need to make sure that the those resources will be accessible (and writable) from inside the Docker container. This can be accomplished in a few ways:
+
+1. Make the folder world read-write-executable.
+```bash
+chmod -R a+rwx /path/to/resource/libs
+```
+2. Create a user with id galaxy and uid 1450. This user MUST have this name and id. Then, change ownership of the resources folder and contents to that user.
+```bash
+sudo chown -R galaxy /path/to/resource/libs
+```
+3. Run the preflight.sh script that is packaged with the Docker image - you will have to clone from github or pull from dockerhub first. This script pretty much does step #2 for you. You MUST set an environment variable before running this if you want it to chown files. Here is how to do this with bash:
+```bash
+export RESOURCE_LIB=/path/to/resource/libs
+sudo bash preflight.sh
+```
+
+### Host and Docker, using scripts
+If you wish to use scripts to automate the process as much as possible, you will need to acquire the preflight.sh script on the Host. You can either clone from github or pull from dockerhub. Start out by designating a folder on the Host side that will hold the reference data - you need at least ~70GB of space on the file system this folder is in. If you are using Google Cloud, a VM with sufficient space on disk is recommended. If you are running on Jetstream, make sure to attach a large enough volume to your instance and make sure it is appropriately mounted. Then, set an environment variable to point to the location of the designated folder. Here is how to do this with bash: 
+```bash
+export RESOURCE_LIB=/path/to/resource/libs
+sudo bash preflight.sh
+sudo docker run -i -t -p 80:80 -v /path/to/resource/libs:/export/resources cganote/testing_ctat_docker:test
+```
