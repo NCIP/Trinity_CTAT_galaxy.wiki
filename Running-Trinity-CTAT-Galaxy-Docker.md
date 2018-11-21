@@ -102,11 +102,12 @@ Cosmic is a database of cancer variants and is used in the Mutation pipeline. If
 
 For more information on installing Mutation tools, see the [Trinity CTAT wiki page](https://github.com/NCIP/ctat-mutations/wiki/CTAT-mutations-installation).
 
-Once you have downloaded your Cosmic files, copy them onto your Host. We recommend creating a folder named "cosmic" inside your Resource Library.
+Once you have downloaded your Cosmic files, copy them onto your Host, but do not uncompress them yet. We recommend creating a folder named "cosmic" inside your Resource Library to place these files in.
 
 Recommended location: 
 ```
-$RESOURCE_LIB/cosmic/
+ls $RESOURCE_LIB/cosmic/
+CosmicCodingMuts.vcf.gz  CosmicMutantExport.tsv.gz
 ```
 
 The rest of the downloads are VERY LARGE - about ~30GB for the full plug-n-play versions, and less for the others. Plan on having your Host online for 8 hours or more. There are three ways to set up the rest of the resource library for running Trinity CTAT Galaxy:
