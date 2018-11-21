@@ -76,6 +76,6 @@ There are two, even three, ways to set up the resources library for running Trin
 
 ### Manual Downloads
 
-From the Host, you can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here]{https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/}.
+From the Host, you can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the {Broad's FTP page here}[https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/].
 You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes.
 
