@@ -46,7 +46,7 @@ If all goes well, you should see something like "Hello World" followed by some t
 ## Getting Trinity CTAT Galaxy Docker
 There are two options for getting ahold of the CTAT Galaxy code - building from source, or pulling from DockerHub.
 
-1. DockerHub
+### DockerHub
 
 When using Dockerhub, all you really need to know is the name of the repository.
 ```bash
@@ -54,7 +54,7 @@ sudo docker run -i -t -p 80:80 -v /export:/export/resources cganote/testing_ctat
 ```
 If you so wish, you could first perform a docker pull of the repository name to download the code to a cache location on your local machine before you deploy it. This can be good if you want to make sure you have the latest version when you are deploying it; docker run will only fetch a copy if you don't already have one cached locally, by default.
 
-2. Source
+### Source
 
 ``` bash
 #Clone this github repo
@@ -73,3 +73,9 @@ There are two, even three, ways to set up the resources library for running Trin
 1. Completely from the Host side, manual downloads
 2. Mixture of Host and Docker, using scripts
 3. Mixture of Host and Docker, using Galaxy GUI
+
+### Manual Downloads
+
+From the Host, you can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here]{https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/}.
+You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes.
+
