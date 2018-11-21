@@ -45,7 +45,8 @@ If all goes well, you should see something like "Hello World" followed by some t
 
 ## Getting Trinity CTAT Galaxy Docker
 There are two options for getting ahold of the CTAT Galaxy code - building from source, or pulling from DockerHub.
-1.DockerHub
+
+1. DockerHub
 When using Dockerhub, all you really need to know is the name of the repository.
 ```bash
 sudo docker run -i -t -p 80:80 -v /export:/export/resources cganote/testing_ctat_docker:test
