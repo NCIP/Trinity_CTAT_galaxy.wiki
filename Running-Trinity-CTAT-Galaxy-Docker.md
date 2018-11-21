@@ -68,43 +68,59 @@ Preflight.sh is there to help you set up your resource libraries. Let's do that 
 
 ## Setting up resources
 
-There are two, even three, ways to set up the resources library for running Trinity CTAT Galaxy.
+### Preparing the Host
 
-1. Completely from the Host side, manual downloads
-2. Mixture of Host and Docker, using scripts
-3. Mixture of Host and Docker, using Galaxy GUI
+The Trinity CTAT tools make heavy use of reference genome data, annotations, and other support files. In order for all tools to function correctly, it is recommended to set up the reference data, or "Resource Library" before deploying the Docker Galaxy in production. 
 
-### Manual Downloads
+Start out by creating or designating a folder on the Host side that will hold the reference data so that you can easily export them into the Docker container when you run it. You need at least ~70GB of space on the file system this folder is in. If you are using Google Cloud, a VM with sufficient space on disk is recommended. If you are running on Jetstream, make sure to attach a large enough volume to your instance and make sure it is appropriately mounted. Docker allows folders to be exported from the Host and mounted inside the running Docker container, allowing data to persist even after the container has been shut down. This is the recommended approach; for more information about file systems and Docker, see the [Development](dev) page.
 
-From the Host, you will want to create a folder to place all of your resource files in, so that you can easily export them into the Docker container when you run it. You can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
-
-You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes. For instructions on building from source, see [the Fusion-Filter page](https://github.com/FusionFilter/FusionFilter/wiki#installing-fusionfilter).
-
-Note that you will still need to build the GMAP indices even if you downloaded the plug-n-play version. You may run the prep_genome_lib.pl script on the Host, if you wish, to do the final GMAP indexing. Alternatively, you can wrap up the final steps from inside the container, through the Galaxy interface using the Data Manager tools (see below).
-<aside class="warning">
-Make sure your versions of software are compatible. GMAP-Fusion requires GMAP >=2017.11.15; if you build with an older GMAP on the Host, the GMAP-Fusion inside the container may fail.
-</aside>
-
-Once you have downloaded the files successfully and built them (or will build them later inside Docker), you will need to make sure that the those resources will be accessible (and writable) from inside the Docker container. This can be accomplished in a few ways:
+Once a directory has been selected, there are several ways to make it available to Docker. In examples below, replace /path/to/resource/libs with your chosen directory's path.
 
 1. Make the folder world read-write-executable.
 ```bash
 chmod -R a+rwx /path/to/resource/libs
 ```
-2. Create a user with id galaxy and uid 1450. This user MUST have this name and id. Then, change ownership of the resources folder and contents to that user.
+2. Create a user with id galaxy and uid 1450. This user MUST have this name and id. Then, change ownership of the resources folder and its contents to that user.
 ```bash
 sudo chown -R galaxy /path/to/resource/libs
 ```
+
 3. Run the preflight.sh script that is packaged with the Docker image - you will have to clone from github or pull from dockerhub first. This script pretty much does step #2 for you. You MUST set an environment variable before running this if you want it to chown files. Here is how to do this with bash:
 ```bash
 export RESOURCE_LIB=/path/to/resource/libs
 sudo bash preflight.sh
 ```
 
-### Host and Docker, using scripts
-If you wish to use scripts to automate the process as much as possible, you will need to acquire the preflight.sh script on the Host. You can either clone from github or pull from dockerhub. Start out by designating a folder on the Host side that will hold the reference data - you need at least ~70GB of space on the file system this folder is in. If you are using Google Cloud, a VM with sufficient space on disk is recommended. If you are running on Jetstream, make sure to attach a large enough volume to your instance and make sure it is appropriately mounted. Then, set an environment variable to point to the location of the designated folder. Here is how to do this with bash: 
-```bash
-export RESOURCE_LIB=/path/to/resource/libs
-sudo bash preflight.sh
-sudo docker run -i -t -p 80:80 -v /path/to/resource/libs:/export/resources cganote/testing_ctat_docker:test
+Once your Resource Library directory has been prepared and has sufficient permission, you may proceed to populate it with resource data. To start, you must download and provide your own copy of the Cosmic files.
+
+### Cosmic files
+Recommended location: 
 ```
+$RESOURCE_LIB/cosmic/
+```
+
+The rest of the downloads are VERY LARGE - about ~30GB for the full plug-n-play versions, and less for the others. Plan on having your Host online for 8 hours or more. There are three ways to set up the rest of the resource library for running Trinity CTAT Galaxy:
+
+1. From the Host side, manual downloads
+2. Mixture of Host and Docker, using scripts
+3. Mixture of Host and Docker, using Galaxy GUI
+
+### Manual Downloads
+
+You can get the resource libs downloaded using wget or curl from the command line. If you have a GUI client for pulling data from web URLs, you could use that too, but I haven't tested it. The resource libs are located on the [Broad's FTP page here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/). You should choose whether you want to build the human reference version Hg19 or Grch38. These are two incompatible genome assemblies that have their own annotations, coordinates, etc. Grch38 is a more recent build and is recommended unless your circumstances require otherwise.
+
+You may download the plug-n-play for the most complete version of the resources, or the source if you wish for a smaller download but more manual work indexing the reference genomes. For instructions on building from source, see [the Fusion-Filter page](https://github.com/FusionFilter/FusionFilter/wiki#installing-fusionfilter).
+
+Note that you will still need to build the GMAP indices even if you downloaded the plug-n-play version. You may run the prep_genome_lib.pl script on the Host, if you wish, to do the final GMAP indexing. Alternatively, you can wrap up the final steps from inside the container, through the Galaxy interface using the Data Manager tools (see below).
+
+```
+:warning: Make sure your versions of software are compatible. GMAP-Fusion requires GMAP >=2017.11.15; if you build with an older GMAP on the Host, the GMAP-Fusion inside the container may fail.
+```
+
+Once you have downloaded the files successfully and built them (or will build them later inside Docker), you will need to make sure that the those resources will be accessible (and writable) from inside the Docker container. This can be accomplished in a few ways:
+
+### Host and Docker, using scripts
+
+### Host and Docker, using GUI-based
+
+
