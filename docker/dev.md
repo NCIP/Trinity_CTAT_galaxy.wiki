@@ -6,6 +6,7 @@ Docker must always be run as root.
 
 Docker images are a collection of files, with a file called Dockerfile to orchestrate it all. Other files might include things that need to be copied into the running container, or are helper scripts for building or running the container.
 
+### Dockerfile
 The Dockerfile can contain references to other Docker repositories. The CTAT galaxy Dockerfile starts out with a reference to bgruening/docker-galaxy-stable, which is the standard Galaxy docker image. CTAT then makes tweaks to differentiate itself from the stock galaxy.
 
 The rest of the Dockerfile acts somewhat like a shell script or a Makefile; it outlines a recipe of actions to take that will together create a working container. Here is a quick overview of the commands inside the Dockerfile:
@@ -23,10 +24,37 @@ WORKDIR /galaxy-central
 # Run is a sort of catch-all; anything you can do on the host machine, pretty much, you can RUN
 RUN scriptname
 
-# ADD and COPY will both copy files from the host to the container. Generally, copy is preferred, I read somewhere.
+# ADD and COPY will both copy files from the host to the container. Generally, copy is preferred, as it does not automatically uncompress files.
 ADD file_on_host $GALAXY_ROOT/destination_inside_container
 COPY file_on_host $GALAXY_ROOT/destination_inside_container
 ```
+
+Besides the mastermind Dockerfile, there are other things in this repo:
+
+### dependency_resolvers_conf.xml
+This file is present to ensure that the Docker Galaxy uses conda appropriately while installing tools. It is probably not necessary to change; however, it may be removed if other behavior is desired.
+```xml
+<dependency_resolvers>
+  <!-- the default configuration, first look for dependencies installed from the toolshed -->
+  <tool_shed_packages />
+  <!-- then look for env.sh files in directories according to the "galaxy packages" schema.
+       These resolvers can take a base_path attribute to specify where to look for
+       package definitions, but by default look in the directory specified by tool_dependency_dir
+       in Galaxy's config/galaxy.ini -->
+  <galaxy_packages />
+  <!-- check whether the correct version has been installed via conda -->
+  <conda />
+  <!-- look for a "default" symlink pointing to a directory containing an
+       env.sh file for the package in the "galaxy packages" schema -->
+  <galaxy_packages versionless="true" />
+  <!-- look for any version of the dependency installed via conda -->
+  <conda versionless="true" />
+```
+
+### preflight.sh
+This file is meant to help prep the Resource Library on the Host system. It could use some TODO's like implementing other shell versions and/or making it POSIX compliant for portability. There are other potential conditions I might have missed.
+
+Right now, the Docker image I'm basing off of is bgruening/docker-galaxy-stable. This hard-codes the Galaxy user as having uid 1450. This presents issues if your export directory doesn't belong to galaxy and does not have write permissions! The export directory is heavily used by Galaxy to build itself in, so it must write to this directory. Other possible workarounds are to rebuild the Docker image using a base Linux distro and putting Galaxy in it; however, this would require replicating/tweaking/writing from scratch all of the underlying support scripts and services, and would take me a long time to do as well as the Galaxy team has already done it. There is another Galaxy docker build that we could base off of that DOES have support for uid/gid on-the-fly: 
 
 
 ## Galaxy guts
@@ -138,3 +166,6 @@ sudo docker build --no-cache -t my-docker-name .
 ```
 my-docker-name can be whatever you would like to name your image.
 
+### Issues with publishing on Jetstream
+There are issues with the Ubuntu for docker Jetstream image, similar to here:
+https://github.com/docker/compose/issues/6023
