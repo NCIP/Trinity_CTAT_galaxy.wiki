@@ -41,6 +41,7 @@ STAR is ususally a pretty happy-go-lucky program, and does not usually cause iss
 The most common cause of failure for STAR is memory. Generally, 40gb of memory should be set aside for running STAR against a human reference. Make sure your VM can support that.
 
 ## Permissions issues
+During the data manager steps of setting up the Docker instance, you may get cryptic failures with some of the steps, or Galaxy itself may die. The first thing to check is the permissions in /export. If Galaxy can't write to /export, it won't be able to start. If Galaxy can't write to your Resource Library, your data manager may fail. Both of these symptoms can b e alleviated by running preflight.sh from your Host, or chowning the /export directory to Galaxy once inside your container.
 
 ## Data managers
 
@@ -48,7 +49,7 @@ The following errors can happen while you are building your resource libaries:
 
 RuntimeError: Error, didn't locate single mutation_lib.*.tar.gz in /export/resource/ctat_lib/GRCh38_v27_CTAT_lib_Feb092018/ctat_genome_lib_build_dir
 
-This can happen when more than one mutation tar file is present in the Resource Library directory. You should choose either hg19 or hg38.
+This can happen when more than one mutation tar file is present in the Resource Library directory. You should choose either hg19 or hg38, put them in separate folders, or at least label them differently.
 
 ## Other considerations
 
